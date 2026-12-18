@@ -1,80 +1,88 @@
 #!/bin/bash
+set -euo pipefail
 
+# Accept the repo directory as the first argument, defaulting to ~/dotfiles.
+REPO_DIR="${1:-$HOME/dotfiles}"
 
-echo "Loading Symbolic Links..."
+echo "Loading symbolic links from: $REPO_DIR"
 
-#btop
-ln -s ~/dotfiles/btop ~/.config/btop
+# Helper: create a symlink, removing the target if it already exists.
+link() {
+    local src="$1"
+    local dst="$2"
 
-#cava
-ln -s ~/dotfiles/cava ~/.config/cava
-#dunst
-ln -s ~/dotfiles/dunst ~/.config/dunst
+    if [[ -e "$dst" || -L "$dst" ]]; then
+        rm -rf "$dst"
+    fi
+    ln -s "$src" "$dst"
+    echo "  → $dst"
+}
 
-#fastfetch
-ln -s ~/dotfiles/fastfetch ~/.config/fastfetch
+# btop
+link "$REPO_DIR/btop" ~/.config/btop
 
-#hypr
-ln -s ~/dotfiles/hypr ~/.config/hypr
+# cava
+link "$REPO_DIR/cava" ~/.config/cava
 
-#kitty
-ln -s ~/dotfiles/kitty ~/.config/kitty
+# dunst
+link "$REPO_DIR/dunst" ~/.config/dunst
 
-#neovim
-ln -s ~/dotfiles/nvim ~/.config/nvim
+# fastfetch
+link "$REPO_DIR/fastfetch" ~/.config/fastfetch
 
-#rofi-wayland
-ln -s ~/dotfiles/rofi ~/.config/rofi
+# hypr
+link "$REPO_DIR/hypr" ~/.config/hypr
 
-#tmux
-ln -s ~/dotfiles/tmux ~/.config/tmux
+# kitty
+link "$REPO_DIR/kitty" ~/.config/kitty
 
-#waybar
-ln -s ~/dotfiles/waybar ~/.config/waybar
+# neovim
+link "$REPO_DIR/nvim" ~/.config/nvim
 
-#starship
-ln -s ~/dotfiles/starship.toml ~/.config/starship.toml
+# rofi-wayland
+link "$REPO_DIR/rofi" ~/.config/rofi
 
-#swappy 
-ln -s ~/dotfiles/swappy ~/.config/swappy
+# tmux
+link "$REPO_DIR/tmux" ~/.config/tmux
 
-#yay packages -----------------------------------------------
+# waybar
+link "$REPO_DIR/waybar" ~/.config/waybar
 
-#wlogout
-ln -s ~/dotfiles/wlogout ~/.config/wlogout  # yay package
+# starship
+link "$REPO_DIR/starship.toml" ~/.config/starship.toml
 
-#waypaper 
-ln -s ~/dotfiles/waypaper ~/.config/waypaper
+# swappy
+link "$REPO_DIR/swappy" ~/.config/swappy
+
+# wlogout (yay package)
+link "$REPO_DIR/wlogout" ~/.config/wlogout 2>/dev/null || echo "  ↷ wlogout not found (install via yay if needed)"
+
+# waypaper
+link "$REPO_DIR/waypaper" ~/.config/waypaper
 
 # loading scripts
-ln -s ~/dotfiles/scripts ~/.config/scripts # custom scripts
+link "$REPO_DIR/scripts" ~/.config/scripts
 
 # bash configs
-ln -s ~/dotfiles/bashconfigs ~/.config/bashconfigs
+link "$REPO_DIR/bashconfigs" ~/.config/bashconfigs
 
-# yazi 
-ln -s ~/dotfiles/yazi ~/.config/yazi
+# yazi
+link "$REPO_DIR/yazi" ~/.config/yazi
 
-# Alacritty
-ln -s ~/dotfiles/alacritty ~/.config/alacritty
-
-# Bat 
-ln -s ~/dotfiles/bat ~/.config/bat
+# Bat
+link "$REPO_DIR/bat" ~/.config/bat
 
 # Foot config
-ln -s ~/dotfiles/foot ~/.config/foot
+link "$REPO_DIR/foot" ~/.config/foot
 
 # gammastep (bluelight filter)
-ln -s ~/dotfiles/gammastep ~/.config/gammastep
+link "$REPO_DIR/gammastep" ~/.config/gammastep
 
-
-
-# If .bashrc already exists then removing it
+# .bashrc
 if [ -f "$HOME/.bashrc" ]; then
     rm "$HOME/.bashrc"
-    echo "Removed existing .bashrc"
-
+    echo "  → Removed existing .bashrc"
 fi
-ln -s ~/dotfiles/.bashrc ~/.bashrc
+link "$REPO_DIR/.bashrc" ~/.bashrc
 
-
+echo "Symlinks complete."

@@ -1,0 +1,8 @@
+buttons = (
+    ("Shutdown", "systemctl poweroff", "label-shutdown"),
+    ("Reboot", "systemctl reboot", "label-reboot"),
+    ("Suspend", "systemctl suspend", "label-suspend"),
+    ("Hibernate", "systemctl hibernate", "label-hibernate"),
+    ("Log Out", "hyprctl dispatch exit", "label-logout"),
+    ("Lock Screen", "hyprlock", "label-lock")
+)

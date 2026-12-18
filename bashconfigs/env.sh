@@ -1,7 +1,7 @@
 # Environment variables
 export EDITOR="nvim"
 export VISUAL="nvim"
-export TERMINAL="alacritty"
+export TERMINAL="kitty"
 export BROWSER="helium-browser"
 export FILE_MANAGER="thunar"
 export MUSIC_PLAYER="mpv"

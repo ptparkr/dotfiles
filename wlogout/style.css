@@ -1,0 +1,42 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 16px;
+}
+
+window {
+    margin: 0;
+    background-color: #1a1b26;
+}
+
+#buttons {
+    orientation: horizontal;
+    spacing: 20px;
+    margin: 40px;
+}
+
+button {
+    min-width: 150px;
+    min-height: 60px;
+    border-radius: 10px;
+    background-color: #24283b;
+    color: #c0caf5;
+}
+
+button:hover {
+    background-color: #414868;
+    color: #bb9af7;
+}
+
+button:active {
+    background-color: #7aa2f7;
+    color: #1a1b26;
+}
+
+#label-shutdown { color: #f7768e; }
+#label-reboot { color: #e0af68; }
+#label-suspend { color: #9ece6a; }
+#label-hibernate { color: #7dcfff; }
+#label-logout { color: #bb9af7; }
+#label-lock { color: #7aa2f7; }
