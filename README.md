@@ -19,6 +19,47 @@ The script will:
 2. Create symlinks from `~/dotfiles/*` to `~/.config/*`
 3. Copy `wallpaper.png` to `~/wallpapers/wallpaper.png`
 
+---
+
+## GPU Drivers (Install Before Running `./install.sh`)
+
+Hyprland requires graphics drivers to run. Install the appropriate driver **before** running the installer, then reboot.
+
+### NVIDIA (proprietary)
+
+```bash
+sudo pacman -S nvidia-dkms nvidia-utils lib32-nvidia-utils
+sudo mkinitcpio -P
+```
+
+Add to kernel boot parameters (`nvidia_drm.modeset=1`) in your bootloader config, then reboot.
+
+### AMD (open source, built into kernel)
+
+```bash
+sudo pacman -S mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
+```
+
+No extra boot parameters needed — AMDGPU drivers are included in the Linux kernel.
+
+### Intel (integrated)
+
+```bash
+sudo pacman -S mesa lib32-mesa vulkan-intel lib32-vulkan-intel
+```
+
+### Verify
+
+After installing drivers and rebooting:
+
+```bash
+glxinfo | grep "OpenGL renderer"
+# or
+lspci -k | grep -A 3 -E "(VGA|3D)"
+```
+
+---
+
 ## Keyboard Shortcuts
 
 The main modifier is the **SUPER** (Windows) key.
@@ -34,7 +75,7 @@ The main modifier is the **SUPER** (Windows) key.
 ### Applications
 | Shortcut | Action |
 |----------|--------|
-| `SUPER + E` | Terminal (Kitty/Alacritty) |
+| `SUPER + E` | Terminal (Kitty) |
 | `SUPER + Q` | File manager (Thunar) |
 | `SUPER + M` | Browser (Helium) |
 | `SUPER + SHIFT + C` | Neovim |
