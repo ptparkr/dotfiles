@@ -1,23 +1,42 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Folder containing wallpapers
-WALLPAPER_DIR="$HOME/wallpapers"
+WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/wallpapers}"
 
-# Ensure awww is running
-pgrep -x awww-daemon > /dev/null || awww-daemon & 
+if [[ ! -d "$WALLPAPER_DIR" ]]; then
+  notify-send "Wallpaper" "Directory not found: $WALLPAPER_DIR"
+  exit 1
+fi
 
-# Pick a random wallpaper
-WALLPAPER=$(find "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' -o -iname '*.gif' \) | shuf -n 1)
+set_wallpaper() {
+  local image="$1"
+  if command -v swww >/dev/null 2>&1 && command -v swww-daemon >/dev/null 2>&1; then
+    pgrep -x swww-daemon >/dev/null || swww-daemon
+    for _ in 1 2 3 4 5; do
+      if swww query >/dev/null 2>&1; then
+        break
+      fi
+      sleep 0.2
+    done
+    swww img "$image" --transition-type random
+    return
+  fi
 
-# Random animation type
-ANIMATIONS=("any" "simple"  "fade"  "left"  "right" "top" "bottom" "wipe" "grow"  "center" "outer" "random"  "wave")
-ANIM=${ANIMATIONS[$RANDOM % ${#ANIMATIONS[@]}]}
+  if command -v awww >/dev/null 2>&1 && command -v awww-daemon >/dev/null 2>&1; then
+    pgrep -x awww-daemon >/dev/null || awww-daemon
+    awww img "$image"
+    return
+  fi
 
-# Random duration between 0.5s to 2s
-# DURATION=$(awk -v min=0.5 -v max=2 'BEGIN{srand(); printf "%.2f\n", min + rand() * (max - min)}')
-DURATION=2
-FPS=165
+  notify-send "Wallpaper" "No wallpaper backend found (swww/awww)."
+  exit 1
+}
 
-# Set the wallpaper with animation
-awww img "$WALLPAPER" --transition-type "$ANIM" --transition-duration "$DURATION" --transition-fps "$FPS"
+WALLPAPER="$(find "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.webp' \) | shuf -n 1)"
+if [[ -z "$WALLPAPER" ]]; then
+  notify-send "Wallpaper" "No wallpapers found in $WALLPAPER_DIR"
+  exit 1
+fi
+
+set_wallpaper "$WALLPAPER"
 

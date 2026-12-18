@@ -54,7 +54,7 @@ get_temperature_icon() {
 
 # Collect data
 cpu_frequency=$(get_cpu_frequency)
-read -r temp temp_f < <(get_cpu_temperature)
+read -r temp temp_f <<< "$(get_cpu_temperature)"
 icon=$(get_temperature_icon "$temp")
 
 # Color text if temperature is high

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # Author: Jesse Mirabel (@sejjy)
 # GitHub: https://github.com/sejjy/mechabar
@@ -19,7 +20,7 @@ override_disabled="mainbox { children: [ textbox-custom, listview ]; } listview 
 
 # Prompt for password
 get_password() {
-  rofi -dmenu -password -config "${config}" -theme-str "${override_password}" -p " " || pkill -x rofi
+  rofi -dmenu -password -config "${config}" -theme-str "${override_password}" -p " " || true
 }
 
 while true; do
@@ -39,12 +40,12 @@ while true; do
 
   case "$wifi_status" in
   *"enabled"*)
-    selected_option=$(echo "$options"$'\n'"$(wifi_list)" |
-      rofi -dmenu -i -selected-row 1 -config "${config}" -p " " || pkill -x rofi)
+    selected_option="$(echo "$options"$'\n'"$(wifi_list)" |
+      rofi -dmenu -i -selected-row 1 -config "${config}" -p " " || true)"
     ;;
   *"disabled"*)
-    selected_option=$(echo "$option_disabled" |
-      rofi -dmenu -i -config "${config}" -theme-str "${override_disabled}" || pkill -x rofi)
+    selected_option="$(echo "$option_disabled" |
+      rofi -dmenu -i -config "${config}" -theme-str "${override_disabled}" || true)"
     ;;
   esac
 
@@ -69,7 +70,7 @@ while true; do
     ;;
   *"Manual Entry")
     # Prompt for SSID
-    manual_ssid=$(rofi -dmenu -config "${config}" -theme-str "${override_ssid}" -p " " || pkill -x rofi)
+    manual_ssid="$(rofi -dmenu -config "${config}" -theme-str "${override_ssid}" -p " " || true)"
 
     # Exit if no option is selected
     if [ -z "$manual_ssid" ]; then

@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 config="$HOME/.config/rofi/power-menu.rasi"
 
-actions=$(echo -e "  Suspend\n  Lock\n  Shutdown\n  Reboot\n  Hibernate\n󰞘  Logout")
+actions=$(
+  printf '%s\n' \
+    "  Suspend" \
+    "  Lock" \
+    "  Shutdown" \
+    "  Reboot" \
+    "  Hibernate" \
+    "󰞘  Logout"
+)
 
 # Display logout menu
-selected_option=$(echo -e "$actions" | rofi -dmenu -i -config "${config}" || pkill -x rofi)
+selected_option="$(printf '%s' "$actions" | rofi -dmenu -i -no-custom -p "Power" -config "${config}" || true)"
+[[ -z "${selected_option}" ]] && exit 0
 
 # Perform actions based on the selected option
 case "$selected_option" in

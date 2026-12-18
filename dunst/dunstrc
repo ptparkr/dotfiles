@@ -3,9 +3,9 @@
     ### Display ###
 
     # Display notifications on monitor with mouse focus
-    follow = mouse
+    follow = keyboard
     # Set {width}x{height} and {x_pos}+{y_pos}
-    geometry = "300x40-5+10"
+    geometry = "380x8-10+36"
     # Show number of hidden notifications
     indicate_hidden = yes
     # Shrink window if smaller than width
@@ -15,15 +15,15 @@
     # Height of whole notification
     notification_height = 0
     # Height of seperators
-    separator_height = 2
+    separator_height = 1
     # Text and seperator padding
-    padding = 8
+    padding = 12
     # Horizontal padding
-    horizontal_padding = 8
+    horizontal_padding = 12
     # Width of frame around window
-    frame_width = 1
+    frame_width = 2
     # Color of frame around window
-    frame_color = "#00b2ff"
+    frame_color = "#c46828"
     # Sort messages by urgency
     sort = yes
     # Idle seconds
@@ -32,7 +32,7 @@
     ### Text ###
 
     # Set font of notifications
-    font = Iosevka 10
+    font = JetBrainsMono Nerd Font 10
     # Spacing between lines
     line-height = 0
     # Markup parsing
@@ -46,16 +46,16 @@
     # %p - progress value (if set)
     # %n - progress value no extra characters
     # %% - literal %
-    format = "<span ><b>%s %p</b></span>\n%b"    # Align message text horizontally
-    alignment = center
+    format = "<b>%s</b>\n%b"
+    alignment = left
     # Align message text vertically
-    vertical_alignment = center
+    vertical_alignment = top
     # Show age of message if message is older than x seconds
     show_age_threshold = -1
     # Split notifications into multiple lines
-    word_wrap = no
+    word_wrap = yes
     # If message too long, add ellipsize to...
-    ellipsize = middle
+    ellipsize = end
     # Ignore newlines in notifications
     ignore_newline = no
     # Stack duplicate notifications
@@ -63,18 +63,18 @@
     # Hide number of duplicate notifications
     hide_duplicate_count = true
     # Show indicatiors  for urls and actions
-    show_indicators = no
+    show_indicators = yes
 
     ### Icons ###
     default_icon = ~/.config/dunst/icons/notification.png
     icon_position = left
-    min_icon_size= 0
-    max_icon_size= 45
+    min_icon_size = 20
+    max_icon_size = 36
 
     ### History ###
 
     # Length of history
-    history_length = 20
+    history_length = 100
 
     ### Misc ###
 
@@ -93,7 +93,7 @@
     # Dunst verbosity
     verbosity = mesg
     # Corner radius of dunst
-    corner_radius = 10
+    corner_radius = 12
     # Ignore dbus closeNotification message
     ignore_dbusclose = false
 
@@ -116,16 +116,18 @@
 [urgency_normal]
 
     # Normal urgency notifications
-    background = "#202632"
-    foreground = "#ffffff"
+    background = "#edf3f8"
+    foreground = "#1a1614"
+    frame_color = "#b0c6db"
     timeout = 6
 
 
 
 [urgency_low]
-    foreground = "#a8a8a8"
-    frame_color ="#28f654"
-    timeout = 10
+    background = "#f8fafb"
+    foreground = "#6a7e8e"
+    frame_color = "#c4d6e6"
+    timeout = 5
 
 
 
@@ -133,7 +135,7 @@
 
     # High urgency notifications
     foreground = "#ffffff"
-    background = "#ef2c2c"
-    frame_color="#e75413"
+    background = "#c45040"
+    frame_color = "#a73a30"
     timeout = 0
-     default_icon = ~/.config/dunst/icons/yellow_critical_alert.png
+    default_icon = ~/.config/dunst/icons/yellow_critical_alert.png
